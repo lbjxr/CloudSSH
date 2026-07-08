@@ -21,7 +21,7 @@ class_name = "SSHSessionDO"
 
 [[durable_objects.bindings]]
 name = "USER_DB"
-class_name = "cf-ssh_SSHSessionDO"
+class_name = "UserDBDO"
 
 # 建议从零部署：两个 DO 合并为单个 migration tag
 [[migrations]]
