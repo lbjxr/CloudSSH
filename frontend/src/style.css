@@ -30,6 +30,9 @@
   --accent-glow: rgba(75, 181, 126, 0.16);
   --accent-bg: rgba(115, 217, 160, 0.1);
   --modal-overlay: rgba(2, 8, 7, 0.78);
+  --input-bg: #0b1714;
+  --input-placeholder: #71827b;
+  --input-selection-text: #06130d;
   --ui-font: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --mono-font: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
   --surface-shadow: 0 24px 70px rgba(0, 9, 7, 0.42);
@@ -1053,28 +1056,61 @@ button:active:not(:disabled),
   letter-spacing: 0.06em;
 }
 
+/*
+ * Form controls keep the same dark surface in default, hover, focus and
+ * browser-autofill states. This prevents Tailwind Forms and browser styles
+ * from alternating between white and black backgrounds during interaction.
+ * The value and caret use --accent so all built-in and imported themes remain
+ * visually consistent without theme-specific selectors.
+ */
 .terminal-input {
   min-height: 42px;
   padding: 9px 12px;
-  color: var(--on-surface);
-  background: color-mix(in srgb, var(--bg-terminal) 74%, transparent);
+  color: var(--accent) !important;
+  -webkit-text-fill-color: var(--accent);
+  color-scheme: dark;
+  appearance: none;
+  background-color: var(--input-bg) !important;
+  background-image: none !important;
   border: 1px solid var(--border);
   border-radius: 9px;
   caret-color: var(--accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
 }
 
 .terminal-input:hover {
+  background-color: var(--input-bg) !important;
   border-color: color-mix(in srgb, var(--border-strong) 82%, var(--accent) 18%);
 }
 
 .terminal-input:focus {
   border: 1px solid color-mix(in srgb, var(--accent) 78%, white);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent);
-  background: color-mix(in srgb, var(--bg-terminal) 88%, var(--accent) 2%);
+  background-color: var(--input-bg) !important;
+  background-image: none !important;
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
 }
 
 .terminal-input::placeholder {
-  color: color-mix(in srgb, var(--text-muted) 62%, transparent);
+  color: var(--input-placeholder);
+  -webkit-text-fill-color: var(--input-placeholder);
+  opacity: 1;
+}
+
+.terminal-input::selection {
+  color: var(--input-selection-text);
+  background: color-mix(in srgb, var(--accent) 78%, white);
+}
+
+.terminal-input:-webkit-autofill,
+.terminal-input:-webkit-autofill:hover,
+.terminal-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--accent);
+  caret-color: var(--accent);
+  border-color: var(--border-strong);
+  box-shadow: 0 0 0 1000px var(--input-bg) inset;
+  transition: background-color 9999s ease-out 0s;
 }
 
 #connection-form .flex.items-center > .text-muted.mr-2,
